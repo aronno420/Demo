@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Rose Life - Create Account</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="cart-page-container">
+        
+        <a href="index.html" class="back-home-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+
+        <div class="cart-grid" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+            
+            <div class="cart-box-section" id="auth-box" style="width: 100%; max-width: 450px;">
+                <div class="auth-form-wrapper" id="register-form-area">
+                    <h2 class="box-title"><i class="fa-solid fa-user-plus"></i> Create Account</h2>
+                    
+                    <form id="actual-register-form" action="register_process.php" method="POST">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                        <input type="email" name="email" placeholder="Email Address" required>
+                        <input type="password" name="password" placeholder="Password" required>
+                        <button type="submit" class="form-submit-btn register">Register Account</button>
+                        
+                        <p class="toggle-text">Already have an ID? <a href="login.html" id="go-to-login" style="color: #ff6600; text-decoration: none; font-weight: bold;">Login Now</a></p>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

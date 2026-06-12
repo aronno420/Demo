@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Rose Life - Secure Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="cart-page-container" style="padding: 20px; max-width: 1200px; margin: 0 auto;">
+        
+        <a href="index.html" class="back-home-btn" style="text-decoration: none; display: inline-block; margin-bottom: 20px;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+
+        <div class="cart-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            
+            <div class="cart-box-section" id="auth-box" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                
+                <div id="login-form-area">
+                    <h2 class="box-title"><i class="fa-solid fa-lock"></i> Login to Your Account</h2>
+                    <form id="actual-login-form" onsubmit="return handleLoginSubmit(event)">
+                        <div class="input-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom:5px;">Email Address</label>
+                            <input type="email" placeholder="Enter your email" style="width:100%; padding:8px;" required>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom:5px;">Password</label>
+                            <input type="password" placeholder="Enter password" style="width:100%; padding:8px;" required>
+                        </div>
+                        <button type="submit" class="confirm-order-btn" style="width:100%; padding:10px; background: #ff6600; color:#fff; border:none; cursor:pointer;">Login Now</button>
+                    </form>
+                    <p style="margin-top: 15px; text-align: center;">
+                        Don't have an account? <a href="#" id="go-to-register" style="color: #ff6600; font-weight: bold; text-decoration:none;">Register Here</a>
+                    </p>
+                </div>
+
+                <div id="register-form-area" style="display: none;">
+                    <h2 class="box-title"><i class="fa-solid fa-user-plus"></i> Create New Account</h2>
+                    <form id="actual-register-form" onsubmit="return handleRegisterSubmit(event)">
+                        <div class="input-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom:5px;">Full Name</label>
+                            <input type="text" placeholder="Enter your full name" style="width:100%; padding:8px;" required>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom:5px;">Email Address</label>
+                            <input type="email" placeholder="Enter email address" style="width:100%; padding:8px;" required>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom:5px;">Password</label>
+                            <input type="password" placeholder="Create password" style="width:100%; padding:8px;" required>
+                        </div>
+                        <button type="submit" class="confirm-order-btn" style="width:100%; padding:10px; background: #ff6600; color:#fff; border:none; cursor:pointer;">Register Account</button>
+                    </form>
+                    <p style="margin-top: 15px; text-align: center;">
+                        Already have an account? <a href="#" id="go-to-login" style="color: #ff6600; font-weight: bold; text-decoration:none;">Login Here</a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="cart-box-section" id="right-panel" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                
+                <h2 class="box-title"><i class="fa-solid fa-basket-shopping"></i> Your Selected Item</h2>
+                
+                <div class="cart-item-preview" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <img id="cart-product-img" src="shirt1.png" alt="Product Image" style="max-width: 90px; border-radius: 5px;">
+                    <div class="item-details">
+                        <h4 id="cart-product-name" style="margin:0 0 5px 0;">Product Title</h4>
+                        <p style="margin:0 0 5px 0;">Size: <strong id="cart-product-size" style="color: #ff6600;">M</strong></p>
+                        <p class="item-price" id="cart-product-price" style="margin:0; font-weight:bold; color:#ff6600;">৳0.00</p>
+                    </div>
+                </div>
+
+                <div id="login-notice" class="alert-box" style="background-color: #fff3cd; padding: 15px; border-radius: 5px;">
+                    <p style="margin:0;"><i class="fa-solid fa-circle-exclamation" style="color: #ffcc00; margin-right: 8px;"></i> 
+                    Please login or register with your account to unlock the shipping form and confirm your order.</p>
+                </div>
+
+                <div class="order-form" id="shipping-form-area" style="display: none;">
+                    <h3 class="shipping-title" style="border-top: 1px solid #eee; padding-top: 15px;"><i class="fa-solid fa-truck"></i> Delivery Address & Checkout</h3>
+                    <form action="#" method="POST">
+                        <div class="input-group" style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px;">Customer Full Name</label>
+                            <input type="text" placeholder="Enter your name" style="width:100%; padding:8px;" required>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px;">Active Phone Number</label>
+                            <input type="tel" placeholder="01XXXXXXXXX" style="width:100%; padding:8px;" required>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px;">Full Shipping Address</label>
+                            <textarea rows="3" placeholder="Area, Road Number, City" style="width:100%; padding:8px; resize:none;" required></textarea>
+                        </div>
+                        <button type="submit" class="confirm-order-btn" id="final-checkout-btn" style="width:100%; padding:12px; background: #28a745; color:#fff; border:none; cursor:pointer; font-weight:bold;">Confirm Order</button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedData = localStorage.getItem('selectedProduct');
+            
+            if (savedData) {
+                const product = JSON.parse(savedData);
+                document.getElementById('cart-product-img').setAttribute('src', product.image);
+                document.getElementById('cart-product-name').innerText = product.name;
+                document.getElementById('cart-product-size').innerText = product.size; 
+                document.getElementById('cart-product-price').innerText = product.price;
+                document.getElementById('final-checkout-btn').innerText = `Confirm Order (${product.price})`;
+            }
+
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                showShippingForm();
+            }
+        });
+
+        const loginFormArea = document.getElementById('login-form-area');
+        const registerFormArea = document.getElementById('register-form-area');
+        const goToRegister = document.getElementById('go-to-register');
+        const goToLogin = document.getElementById('go-to-login');
+
+        goToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginFormArea.style.display = 'none';
+            registerFormArea.style.display = 'block';
+        });
+
+        goToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerFormArea.style.display = 'none';
+            loginFormArea.style.display = 'block';
+        });
+
+        function handleRegisterSubmit(event) {
+            event.preventDefault();
+            alert("Account created successfully! Now please login to confirm your order.");
+            document.getElementById('actual-register-form').reset();
+            registerFormArea.style.display = 'none';
+            loginFormArea.style.display = 'block';
+            return false;
+        }
+
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            localStorage.setItem('isLoggedIn', 'true'); 
+            alert("Login Successful! Your checkout form is now unlocked.");
+            showShippingForm();
+            return false;
+        }
+
+        function showShippingForm() {
+            document.getElementById('auth-box').style.display = 'none'; 
+            document.getElementById('login-notice').style.display = 'none'; 
+            document.getElementById('shipping-form-area').style.display = 'block'; 
+        }
+    </script>
+</body>
+</html>

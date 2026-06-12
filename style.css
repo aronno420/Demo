@@ -1,0 +1,1240 @@
+/* ================= GLOBAL RESET STYLES ================= */
+html {
+    scroll-behavior: smooth; /* ন্যাভবারে ক্লিক করলে স্মুথভাবে স্ক্রোল হয়ে সেকশনে যাবে */
+}
+
+/* (আপনার আগের স্টাইলের বাকি অংশ হুবহু নিচে থাকবে) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #eb0e0e;
+}
+
+/* ================= NAVBAR STYLING ================= */
+.navbar {
+    background-color: #000000; 
+    padding: 20px 50px;
+    border-bottom: 1px solid #1a1a1a;
+    position: sticky; /* স্ক্রোল করলেও মেনু উপরে আটকে রাখার জন্য */
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+
+
+
+/* সার্চ বক্স */
+.search-box {
+    position: relative;
+    width: 250px;
+    display: flex;
+}
+.search-box input {
+    width: 100%;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid #ffffff;
+    background-color: #ffffff;
+    color: #000000;
+    outline: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.search-box input:focus {
+    
+    border-color: #ffcc00;
+}
+.search-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000000;
+}
+
+/* মেনু লিঙ্ক */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+.nav-links a {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-links a:hover {
+    transform: scale(1.1);
+    color:#1877f2
+}
+
+.cart-icon {
+    color: #ff9900; 
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.cart-icon:hover {
+    transform: scale(1.2);
+}
+
+/* ================= BANNER SLIDESHOW (RGB MARGIN) ================= */
+.slideshow-container {
+    max-width: 900px;
+    height: 350px; 
+    margin: 40px auto;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid transparent;
+    border-radius: 5px;
+    animation: rgbGlow 5s linear infinite;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 100%;
+    transition: left 1s ease-in-out;
+}
+
+.slide.current {
+    left: 0;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+   
+}
+
+@keyframes rgbGlow {
+    0%{ border-color: red;  }
+    25% { border-color: yellow;  }
+    50% { border-color: lime; }
+    75% { border-color: cyan;  }
+    100% { border-color: red; ; }
+}
+
+/* ================= PRODUCT LAYOUT & CARD STYLING ================= */
+.product-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    /* সেকশনের উপরে কিছুটা স্পেস রাখা হয়েছে যেন ন্যাভবারের নিচে ঢাকা না পড়ে */
+    scroll-margin-top: 90px; 
+}
+.section-title {
+    font-size: 32px;
+    font-family: 'Georgia', serif;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background-color: #0b0b0b;
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff66cc;
+    box-shadow: 0 0 15px rgba(255, 102, 204, 0.2);
+}
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.product-card .price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffcc00;
+    margin-bottom: 15px;
+}
+
+.size-selection {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.size-btn {
+    background: none;
+    border: 1px solid #555;
+    color: #fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.size-btn.active-size {
+    background-color: #ff6600;
+    border-color: #ff6600;
+    font-weight: bold;
+}
+
+.order-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #4d79ff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+.order-btn:hover {
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 0 15px #ffffff;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .nav-container { flex-direction: column; gap: 15px; }
+}
+/* ================= GLOBAL SETUP FOR CART PAGE ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #000000; /* আপনার ব্র্যান্ডের থিম অনুযায়ী সম্পূর্ণ কালো ব্যাকগ্রাউন্ড */
+    color: #ffffff;            /* সব লেখার কালার সাদা */
+    padding: 20px;
+}
+
+/* ================= CART PAGE CONTAINER (মূল কন্টেইনার) ================= */
+.cart-page-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Back to Home Button (হোম পেজে ফিরে যাওয়ার বাটন) */
+.back-home-btn {
+    display: inline-block;
+    color: #4d79ff;            /* নিওন ব্লু কালার */
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+/* হোম পেজ বাটনে হোভার করলে সাদা হবে এবং একটু বামে সরবে */
+.back-home-btn:hover {
+    color: #ffffff;
+    transform: translateX(-5px);
+    text-shadow: 0 0 10px #4d79ff;
+}
+
+/* ================= TWO COLUMN GRID LAYOUT (দুই পাশের গ্রিড) ================= */
+/* স্ক্রিন বড় থাকলে লগইন এবং কার্ট সেকশন পাশাপাশি ২টি কলামে থাকবে */
+.cart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* প্রতিটা বক্সের ভেতরের কমন স্টাইল (লগইন এবং কার্ট উভয় বক্সের জন্য) */
+.cart-box-section {
+    background-color: #0a0a0a; /* হালকা কালচে গ্রে ব্যাকগ্রাউন্ড */
+    border: 2px solid #1a1a1a;  /* বক্সের বর্ডার */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+}
+
+/* সেকশনের মেইন টাইটেল (যেমন: Account Verification) */
+.box-title {
+    font-size: 24px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #222; /* নিচের চিকন দাগ */
+    padding-bottom: 10px;
+    color: #ffcc00;                /* আপনার থিমের হলুদ কালার */
+    font-family: 'Georgia', serif;
+}
+
+/* ================= AUTHENTICATION FORMS (লগইন ও রেজিস্টার ফর্ম) ================= */
+.auth-form {
+    margin-bottom: 25px;
+}
+
+.auth-form h3, .order-form h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #ff66cc; /* পিঙ্ক কালার */
+}
+
+/* ইনপুট ফিল্ড এবং টেক্সট এরিয়া স্টাইল */
+.cart-box-section input, 
+.cart-box-section textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #111111; /* ইনপুটের ভেতরের ব্যাকগ্রাউন্ড কালো */
+    border: 1px solid #333333; /* ইনপুটের বর্ডার */
+    color: #ffffff;            /* টাইপ করা লেখার কালার */
+    border-radius: 5px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* ইনপুটে ক্লিক (Focus) করলে নিওন গ্লো হবে */
+.cart-box-section input:focus,
+.cart-box-section textarea:focus {
+    border-color: #4d79ff;
+    box-shadow: 0 0 8px rgba(77, 121, 255, 0.5);
+}
+
+/* ফর্ম সাবমিট বাটন (যেমন: Login বাটন) */
+.form-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff6600; /* অরেঞ্জ কালার */
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* বাটন হোভার ইফেক্ট */
+.form-submit-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 10px #ffffff;
+}
+
+/* রেজিস্টার বাটনের জন্য আলাদা একটু ডার্ক স্টাইল */
+.form-submit-btn.register {
+    background-color: #222222;
+    border: 1px solid #444444;
+}
+
+.form-submit-btn.register:hover {
+    background-color: #ff66cc;
+    color: #ffffff;
+    border-color: #ff66cc;
+    box-shadow: 0 0 10px #ff66cc;
+}
+
+/* মাঝখানের 'OR' ডিভাইডার লাইন */
+.divider {
+    text-align: center;
+    margin: 25px 0;
+    color: #555555;
+    font-weight: bold;
+    position: relative;
+}
+
+
+/* ================= GLOBAL SETUP FOR CART PAGE ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 20px;
+}
+
+/* ================= CART PAGE CONTAINER ================= */
+.cart-page-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.back-home-btn {
+    display: inline-block;
+    color: #4d79ff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    color: #ffffff;
+    transform: translateX(-5px);
+    text-shadow: 0 0 10px #4d79ff;
+}
+
+/* ================= GRID LAYOUT ================= */
+.cart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.cart-box-section {
+    background-color: #0a0a0a;
+    border: 2px solid #1a1a1a;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+    height: max-content; /* কন্টেন্ট যতটুকু বক্সের সাইজ ততটুকু রাখার জন্য */
+}
+
+.box-title {
+    font-size: 24px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+    color: #ffcc00;
+    font-family: 'Georgia', serif;
+}
+
+/* ================= LOGIN & REGISTER DYNAMIC SWITCHING STYLES ================= */
+.auth-form-wrapper {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.4s ease-in-out; /* ফর্ম পরিবর্তনের সময় স্মুথ ইফেক্ট দিবে */
+}
+
+/* এই ক্লাসটি জাভাস্ক্রিপ্টের মাধ্যমে অ্যাড হয়ে ফর্মটি লুকিয়ে ফেলবে */
+.auth-form-wrapper.hide-form {
+    display: none;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+/* Haven't any ID? text styling */
+.toggle-text {
+    margin-top: 15px;
+    text-align: center;
+    color: #aaaaaa;
+    font-size: 15px;
+}
+
+/* Register Now / Login Now ক্লিকেবল টেক্সট বাটন */
+.toggle-text span {
+    color: #ff66cc;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+    margin-left: 5px;
+}
+
+.toggle-text span:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px #ff66cc;
+}
+
+/* ================= INPUTS & BUTTONS ================= */
+.cart-box-section input, 
+.cart-box-section textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #111111;
+    border: 1px solid #333333;
+    color: #ffffff;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.cart-box-section input:focus,
+.cart-box-section textarea:focus {
+    border-color: #4d79ff;
+    box-shadow: 0 0 8px rgba(77, 121, 255, 0.5);
+}
+
+.form-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff6600; /* অরেঞ্জ বাটন */
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-submit-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 10px #ffffff;
+}
+
+.form-submit-btn.register {
+    background-color: #ff66cc; /* রেজিস্টার বাটন কালার পিঙ্ক */
+}
+
+.form-submit-btn.register:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 10px #ff66cc;
+}
+
+/* ================= GLOBAL SETUP FOR CART PAGE ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 20px;
+}
+
+/* ================= CART PAGE CONTAINER ================= */
+.cart-page-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.back-home-btn {
+    display: inline-block;
+    color: #4d79ff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    color: #ffffff;
+    transform: translateX(-5px);
+    text-shadow: 0 0 10px #4d79ff;
+}
+
+/* ================= GRID LAYOUT ================= */
+.cart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.cart-box-section {
+    background-color: #0a0a0a;
+    border: 2px solid #1a1a1a;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+    height: max-content;
+}
+
+.box-title {
+    font-size: 24px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+    color: #ffcc00;
+    font-family: 'Georgia', serif;
+}
+
+/* ================= FORM DYNAMIC TOGGLE CLASSES ================= */
+.auth-form-wrapper {
+    opacity: 1;
+    transition: all 0.4s ease;
+}
+
+/* জাভাস্ক্রিপ্ট দিয়ে ফর্ম হাইড বা শো করার মেইন ক্লাস */
+.hide-form {
+    display: none !important;
+    opacity: 0;
+}
+
+/* লগইন করার জন্য সতর্কবার্তা বক্স */
+.alert-box {
+    background-color: #111111;
+    border-left: 4px solid #4d79ff;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.alert-box i {
+    color: #4d79ff;
+    margin-right: 5px;
+}
+
+/* লিঙ্ক টেক্সট (Register/Login Now) */
+.toggle-text {
+    margin-top: 15px;
+    text-align: center;
+    color: #aaaaaa;
+    font-size: 15px;
+}
+
+.toggle-text span {
+    color: #ff66cc;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+    margin-left: 5px;
+}
+
+.toggle-text span:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px #ff66cc;
+}
+
+/* ================= INPUTS & BUTTONS ================= */
+.cart-box-section input, 
+.cart-box-section textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #111111;
+    border: 1px solid #333333;
+    color: #ffffff;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.cart-box-section input:focus,
+.cart-box-section textarea:focus {
+    border-color: #4d79ff;
+    box-shadow: 0 0 8px rgba(77, 121, 255, 0.5);
+}
+
+.form-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff6600;
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-submit-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 10px #ffffff;
+}
+
+.form-submit-btn.register {
+    background-color: #ff66cc;
+}
+
+.form-submit-btn.register:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 10px #ff66cc;
+}
+
+/* ================= GLOBAL SETUP FOR CART PAGE ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 20px;
+}
+
+/* ================= CONTAINER & BACK BUTTON ================= */
+.cart-page-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.back-home-btn {
+    display: inline-block;
+    color: #4d79ff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+.back-home-btn:hover {
+    color: #ffffff;
+    transform: translateX(-5px);
+    text-shadow: 0 0 10px #4d79ff;
+}
+
+/* ================= GRID SYSTEM ================= */
+.cart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.cart-box-section {
+    background-color: #0a0a0a;
+    border: 2px solid #1a1a1a;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+    height: max-content;
+}
+
+.box-title {
+    font-size: 24px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+    color: #ffcc00;
+    font-family: 'Georgia', serif;
+}
+
+/* ================= STRICT FORM DISPLAY CONTROLLER ================= */
+/* এলিমেন্ট পুরোপুরি ভ্যানিশ বা লুকিয়ে রাখার জন্য মাস্টার ক্লাস */
+.hide-element {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* ফর্ম লিঙ্কের নিচের টেক্সট */
+.toggle-text {
+    margin-top: 15px;
+    text-align: center;
+    color: #aaaaaa;
+    font-size: 15px;
+}
+.toggle-text span {
+    color: #ff66cc;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+    margin-left: 5px;
+}
+.toggle-text span:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px #ff66cc;
+}
+
+/* ================= INPUTS & AUTH BUTTONS ================= */
+.cart-box-section input, 
+.cart-box-section textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #111111;
+    border: 1px solid #333333;
+    color: #ffffff;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+.cart-box-section input:focus,
+.cart-box-section textarea:focus {
+    border-color: #4d79ff;
+    box-shadow: 0 0 8px rgba(77, 121, 255, 0.5);
+}
+
+.form-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff6600; /* লগইন বাটন অরেঞ্জ */
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+.form-submit-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 10px #ffffff;
+}
+.form-submit-btn.register {
+    background-color: #ff66cc; /* রেজিস্টার বাটন পিঙ্ক */
+}
+
+/* ================= ALERT NOTICE BOX ================= */
+.alert-box {
+    background-color: #111111;
+    border-left: 4px solid #ffcc00;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ================= CART ITEM PREVIEW ================= */
+.cart-item-preview {
+    display: flex;
+    gap: 20px;
+    background-color: #111111;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #ffcc00;
+    margin-bottom: 15px;
+}
+.cart-item-preview img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+.item-details h4 { font-size: 18px; margin-bottom: 5px; }
+.item-details p { color: #aaaaaa; font-size: 14px; margin-bottom: 5px; }
+.item-price { color: #ffcc00; font-weight: bold; font-size: 18px; }
+
+/* ================= ORDER CHECKOUT FORM (ANIMATED) ================= */
+.order-form {
+    margin-top: 25px;
+    animation: slideDownEffect 0.4s ease-out forwards;
+}
+.shipping-title {
+    color: #ffcc00; 
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+.input-group label {
+    font-size: 14px;
+    color: #aaaaaa;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.input-group input, 
+.input-group textarea { margin-bottom: 0; }
+
+/* কনফার্ম অর্ডার বাটন */
+.confirm-order-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff66cc;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px #ff66cc;
+    margin-top: 10px;
+}
+.confirm-order-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 20px #ffffff;
+}
+
+/* অর্ডার ফর্ম আসার অ্যানিমেশন ইফেক্ট */
+@keyframes slideDownEffect {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .cart-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+/* ================= FOOTER STYLES ================= */
+.main-footer {
+    background-color: #0a0a0a;
+    border-top: 2px solid #1a1a1a;
+    padding: 40px 20px 20px 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* সবকিছু মাঝখানে রাখার জন্য */
+    text-align: center;      /* টেক্সট মিডল এলাইনমেন্ট */
+}
+
+.footer-middle-content h3 {
+    font-family: 'Georgia', serif;
+    color: #ffcc00; /* গোল্ডেন কালার */
+    font-size: 24px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.welcome-text {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.contact-section h4 {
+    color: #aaaaaa;
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* সোশ্যাল আইকন স্টাইল */
+.footer-social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* আইকন দুটির মাঝের দূরত্ব */
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 20px;
+    text-decoration: none;
+    background-color: #111111;
+    border: 1px solid #333333;
+    transition: all 0.3s ease;
+}
+
+/* ফেসবুক হোভার ইফেক্ট */
+.social-icon.facebook:hover {
+    background-color: #1877f2;
+    border-color: #1877f2;
+    box-shadow: 0 0 15px #1877f2;
+    transform: translateY(-3px);
+}
+
+/* হোয়াটসঅ্যাপ হোভার ইফেক্ট */
+.social-icon.whatsapp:hover {
+    background-color: #25d366;
+    border-color: #25d366;
+    box-shadow: 0 0 15px #25d366;
+    transform: translateY(-3px);
+}
+
+/* ফুটার বটম বার */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #111111;
+    color: #555555;
+    font-size: 13px;
+}
+/* ================= FOOTER CENTER TEXTS & ICONS ================= */
+.main-footer {
+    background-color: #050505; /* ডিপ ব্ল্যাক ব্যাকগ্রাউন্ড */
+    padding: 60px 0 20px 0;
+    border-top: 2px solid #00ffff; /* আপনার ব্যানারের মতো সায়ান টপ বর্ডার */
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* h1 Welcome Title */
+.welcome-title {
+    font-size: 2.8rem;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    /* আপনার থিমের সাথে ম্যাচিং সুন্দর গ্লোয়িং ইফেক্ট */
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+/* h2 Brand Title */
+.brand-title {
+    font-size: 1.8rem;
+    color: #ff6600; /* ফুটার টেক্সটকে হাইলাইট করার জন্য অরেঞ্জ গ্লো */
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+    text-shadow: 0 0 10px #ff6600;
+}
+
+/* আইকন কন্টেইনার */
+.footer-social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px; /* আইকনগুলোর মাঝখানের দূরত্ব */
+    margin-bottom: 40px;
+}
+
+/* কমন আইকন বক্স স্টাইল */
+.icon-box {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    background-color: #111;
+    border-radius: 50%; /* একদম গোল করার জন্য */
+    font-size: 24px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* বাউন্সি হোভার ইফেক্ট */
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ফেসবুক আইকনে হোভার বা একটিভ করলে (Facebook Blue + Glowing) */
+.fb-icon:hover, .fb-icon:active {
+    background-color: #1877f2;
+    transform: translateY(-8px); /* একটু ওপরে ভেসে উঠবে */
+    box-shadow: 0 0 20px #1877f2;
+    color: #ffffff;
+}
+
+/* হোয়াটসঅ্যান্ড আইকনে হোভার বা একটিভ করলে (WhatsApp Green + Glowing) */
+.wa-icon:hover, .wa-icon:active {
+    background-color: #25d366;
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #25d366;
+    color: #ffffff;
+}
+
+/* কপিরাইট টেক্সট */
+.footer-bottom {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a1a;
+    font-size: 0.9rem;
+    color: #666666;
+}
+/* ================= DEVELOPER INTRO STYLES ================= */
+.developer-intro-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* সেকশন হেডার */
+.intro-heading {
+    font-size: 2.5rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px #ff6600;
+}
+
+.intro-subheading {
+    color: #888888;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.intro-subheading span {
+    color: #00ffff;
+    font-weight: 600;
+}
+
+/* ডেভেলপার কার্ড গ্রিড */
+.developer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+/* একক কার্ড ডিজাইন (গ্লাস মরফিজম লুক) */
+.dev-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 35px 25px;
+    width: 260px;
+    backdrop-filter: blur(5px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* আপনার কার্ডটিকে (Aronno) একটু হাইলাইট এবং সায়ান নিয়ন বর্ডার দেওয়া */
+.featured-card {
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    transform: translateY(-10px); /* মাঝখানের কার্ডটি একটু ওপরে থাকবে */
+}
+
+/* কার্ড হোভার ইফেক্ট */
+.dev-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: #ff6600;
+    box-shadow: 0 10px 25px rgba(255, 102, 0, 0.25);
+}
+
+.featured-card:hover {
+    border-color: #00ffff;
+    box-shadow: 0 10px 25px rgba(0, 255, 255, 0.4);
+}
+
+/* আইকন/অবতার স্টাইল */
+.dev-avatar {
+    width: 70px;
+    height: 70px;
+    background: #111111;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+    font-size: 28px;
+    color: #ff6600;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s ease;
+}
+
+.featured-card .dev-avatar {
+    color: #00ffff;
+}
+
+.dev-card:hover .dev-avatar {
+    transform: rotate(360deg);
+}
+
+/* কার্ডের ভেতরের টেক্সট */
+.dev-card h3 {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.dev-roll {
+    color: #888888;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.dev-role {
+    color: #ff6600;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.featured-card .dev-role {
+    color: #00ffff;
+}
+
+/* ইনস্টিটিউট ব্যাজ */
+.institute-badge {
+    margin-top: 60px;
+    background: rgba(255, 102, 0, 0.05);
+    border: 1px solid rgba(255, 102, 0, 0.15);
+    display: inline-block;
+    padding: 15px 40px;
+    border-radius: 50px;
+    box-shadow: inset 0 0 10px rgba(255, 102, 0, 0.05);
+}
+
+.institute-badge i {
+    font-size: 24px;
+    color: #ff6600;
+    margin-bottom: 8px;
+}
+
+.institute-badge p {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
+
+.institute-badge p span {
+    color: #ff6600;
+    font-weight: 600;
+}
+
+.institute-badge small {
+    color: #888888;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+/* মোবাইল রেস্পনসিভনেস */
+@media (max-width: 768px) {
+    .featured-card {
+        transform: translateY(0);
+    }
+    .developer-container {
+        gap: 20px;
+    }
+    .intro-heading {
+        font-size: 2rem;
+    }
+}

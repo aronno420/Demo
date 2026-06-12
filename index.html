@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retose Life - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            
+            <div class="logo">
+                <a href="index.html">
+                    <img src="asset/Screenshot_2026-06-04_203415-removebg-preview.png" alt="Retose Life Logo" class="logo-img">
+                </a>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button type="button" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#shirt-section" class="glow-blue">Shirt</a></li>
+                <li><a href="#tshirt-section" class="glow-blue">T-Shirt</a></li>
+            </ul>
+
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 20px;">
+                <a href="cart.html" class="cart-icon" style="font-size: 20px; color: inherit; text-decoration: none;">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+                
+                <a href="cart.html" class="nav-login-btn" style="text-decoration: none; padding: 8px 20px; background: #ff6600; color: #fff; border-radius: 5px; font-weight: bold;">
+                    <i class="fa-solid fa-user"></i> Login
+                </a>
+            </div>
+            
+        </div>
+    </nav>
+
+    <div class="slideshow-container">
+        <div class="slide current">
+            <img src="asset/Screenshot 2026-06-04 195651.png" alt="Banner 1">
+        </div>
+        <div class="slide current">
+            <img src="asset/Screenshot 2026-06-04 195651.png" alt="Banner 1">
+        </div>
+        
+    </div>
+
+    <section id="shirt-section" class="product-section">
+        <h2 class="section-title">Retose Life Shirts</h2>
+        <div class="product-grid">
+            
+            <div class="product-card" data-name="classic casual shirt">
+                <img src="shirt1.png" alt="Shirt 1">
+                <h3>Classic Casual Shirt</h3>
+                <p class="price">৳1250</p>
+                <div class="size-selection">
+                    <span>Size:</span>
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active-size">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+                <a href="cart.html" class="order-btn">Order Now</a>
+            </div>
+
+            <div class="product-card" data-name="premium formal shirt">
+                <img src="shirt2.png" alt="Shirt 2">
+                <h3>Premium Formal Shirt</h3>
+                <p class="price">৳1450</p>
+                <div class="size-selection">
+                    <span>Size:</span>
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active-size">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+                <a href="cart.html" class="order-btn">Order Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="tshirt-section" class="product-section">
+        <h2 class="section-title">Retose Life T-Shirts</h2>
+        <div class="product-grid">
+            
+            <div class="product-card" data-name="oversized graphic t-shirt">
+                <img src="asset\2.jpg" alt="T-Shirt 1">
+                <h3>Oversized Graphic T-Shirt</h3>
+                <p class="price">৳650</p>
+                <div class="size-selection">
+                    <span>Size:</span>
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active-size">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+                <a href="cart.html" class="order-btn">Order Now</a>
+            </div>
+
+            <div class="product-card" data-name="slim fit polo t-shirt">
+                <img src="asset\1.jpg" alt="T-Shirt 2">
+                <h3>Slim Fit Polo T-Shirt</h3>
+                <p class="price">৳850</p>
+                <div class="size-selection">
+                    <span>Size:</span>
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active-size">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+                <a href="cart.html" class="order-btn">Order Now</a>
+            </div>
+            <div class="product-card" data-name="slim fit polo t-shirt">
+                <img src="asset\1.jpg" alt="T-Shirt 2">
+                <h3>Slim Fit Polo T-Shirt</h3>
+                <p class="price">৳850</p>
+                <div class="size-selection">
+                    <span>Size:</span>
+                    <button class="size-btn">S</button>
+                    <button class="size-btn active-size">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+                <a href="cart.html" class="order-btn">Order Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const productCards = document.querySelectorAll('.product-card');
+
+        productCards.forEach(card => {
+            // Size Selection Logic
+            const sizeButtons = card.querySelectorAll('.size-btn');
+            sizeButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    card.querySelector('.size-btn.active-size').classList.remove('active-size');
+                    btn.classList.add('active-size');
+                });
+            });
+
+            // Order Now Button Logic
+            const orderBtn = card.querySelector('.order-btn');
+            orderBtn.addEventListener('click', (e) => {
+                const productName = card.querySelector('h3').innerText;
+                const productPrice = card.querySelector('.price').innerText;
+                const productImg = card.querySelector('img').getAttribute('src');
+                const selectedSize = card.querySelector('.size-btn.active-size').innerText;
+
+                const productData = {
+                    name: productName,
+                    price: productPrice,
+                    image: productImg,
+                    size: selectedSize
+                };
+                localStorage.setItem('selectedProduct', JSON.stringify(productData));
+            });
+        });
+    </script>
+    <!-- ================= DEVELOPER INTRO SECTION ================= -->
+<section class="developer-intro-section">
+    <div class="section-header">
+        <h2 class="intro-heading">Meet the Creators</h2>
+        <p class="intro-subheading">Behind the development of <span>Retros Life</span></p>
+    </div>
+
+    <div class="developer-container">
+        <!-- Developer 1: Sakib -->
+        <div class="dev-card">
+            <div class="dev-avatar">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <h3>Sakib</h3>
+            <p class="dev-roll">Roll: 855006</p>
+            
+        </div>
+
+        <!-- Developer 2: Aronno -->
+        <div class="dev-card featured-card">
+            <div class="dev-avatar">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3>Aronno</h3>
+            <p class="dev-roll">Roll: 855287</p>
+            
+        </div>
+
+        <!-- Developer 3: Taufiq -->
+        <div class="dev-card">
+            <div class="dev-avatar">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <h3>Taufiq</h3>
+            <p class="dev-roll">Roll: 855299</p>
+           
+        </div>
+    </div>
+
+    <!-- ইনস্টিটিউট ও সেমিস্টার ইনফো বক্স -->
+    <div class="institute-badge">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <p>Proudly Developed by Students of <span>Daffodil Polytechnic Institute</span></p>
+        <small>Computer Science & Technology | 5th Semester</small>
+    </div>
+</section>
+    <!-- ================= WELCOME & FOOTER SECTION ================= -->
+<footer class="main-footer" style="margin-top: 80px;">
+    <div class="footer-center-content">
+        <!-- h1 tag এ মেইন ওয়েলকাম টেক্সট -->
+        <h1 class="welcome-title">WELCOME TO OUR ONLINE SHOP</h1>
+        
+        <!-- h2 tag এ আপনার ব্র্যান্ডের নাম -->
+        <h2 class="brand-title">RETROS LIFE</h2>
+        
+        <!-- সোশ্যাল মিডিয়া আইকন গ্রুপ -->
+        <div class="footer-social-icons">
+            <!-- ফেসবুক আইকন (লিঙ্ক বসানোর জন্য href="#" এর জায়গায় আপনার পেজের লিঙ্ক দিন) -->
+            <a href="https://facebook.com" target="_blank" class="icon-box fb-icon" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            
+            <!-- হোয়াটসঅ্যাপ আইকন -->
+            <a href="https://wa.me/your-number" target="_blank" class="icon-box wa-icon" title="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+    
+    <!-- কপিরাইট এরিয়া -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 Red Rose Life. All Rights Reserved.</p>
+    </div>
+</footer>
+</body>
+</html>
